@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGRON - Farmer Support Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Language Selection Modal (Shows First) -->
+    <div id="languageModal" class="language-modal">
+        <div class="language-modal-content">
+            <div class="modal-header">
+                <i class="fas fa-language"></i>
+                <h2>Welcome to AGRON</h2>
+                <p>कृपया अपनी भाषा चुनें | Please Choose Your Language</p>
+            </div>
+            <div class="language-grid">
+                <button class="language-card" onclick="setLanguage('en')">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>English</h3>
+                    <p>Select English</p>
+                </button>
+                <button class="language-card" onclick="setLanguage('hi')">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>हिंदी</h3>
+                    <p>Hindi चुनें</p>
+                </button>
+                <button class="language-card" onclick="setLanguage('ta')">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>தமிழ்</h3>
+                    <p>Tamil தேர்ந்தெடுக்கவும்</p>
+                </button>
+                <button class="language-card" onclick="setLanguage('te')">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>తెలుగు</h3>
+                    <p>Telugu ఎంచుకోండి</p>
+                </button>
+                <button class="language-card" onclick="setLanguage('kn')">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>ಕನ್ನಡ</h3>
+                    <p>Kannada ಆಯ್ಕೆಮಾಡಿ</p>
+                </button>
+                <button class="language-card" onclick="setLanguage('ml')">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>മലയാളം</h3>
+                    <p>Malayalam തിരഞ്ഞെടുക്കുക</p>
+                </button>
+                <button class="language-card" onclick="setLanguage('mr')">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>मराठी</h3>
+                    <p>Marathi निवडा</p>
+                </button>
+                <button class="language-card" onclick="setLanguage('bn')">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>বাংলা</h3>
+                    <p>Bengali নির্বাচন করুন</p>
+                </button>
+                <button class="language-card" onclick="setLanguage('pa')">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>ਪੰਜਾਬੀ</h3>
+                    <p>Punjabi ਚੁਣੋ</p>
+                </button>
+                <button class="language-card" onclick="setLanguage('gu')">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>ગુજરાતી</h3>
+                    <p>Gujarati પસંદ કરો</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website (Hidden until language selected) -->
+    <div id="mainWebsite" style="display: none;">
+        <!-- Header -->
+        <header>
+            <nav class="navbar">
+                <div class="container">
+                    <div class="logo">
+                        <i class="fas fa-seedling"></i>
+                        <h1>AGRON</h1>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="#home" data-translate="nav_home">Home</a></li>
+                        <li><a href="#schemes" data-translate="nav_schemes">Schemes</a></li>
+                        <li><a href="#how-it-works" data-translate="nav_how">How It Works</a></li>
+                        <li><a href="#contact" data-translate="nav_contact">Contact</a></li>
+                    </ul>
+                    <div class="language-switcher">
+                        <button onclick="changeLanguage()" class="btn-change-lang">
+                            <i class="fas fa-globe"></i>
+                            <span id="currentLanguage">English</span>
+                        </button>
+                    </div>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2 data-translate="hero_title">Government Schemes Made Simple</h2>
+                <p data-translate="hero_subtitle">Listen to scheme details in your language with just one click</p>
+                <div class="hero-feature">
+                    <i class="fas fa-volume-up"></i>
+                    <span data-translate="hero_feature">Audio Explanations in Your Language</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schemes Section -->
+        <section id="schemes" class="schemes-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-list-check"></i>
+                    <span data-translate="schemes_title">Available Government Schemes</span>
+                </h2>
+                <p class="section-subtitle" data-translate="schemes_subtitle">Click the audio button below each scheme to hear details in your selected language</p>
+                
+                <div class="schemes-grid" id="schemesGrid">
+                    <!-- Schemes will be loaded here dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-section">
+            <div class="container">
+                <h2 class="section-title" data-translate="how_title">How AGRON Works</h2>
+                <div class="how-grid">
+                    <div class="how-card">
+                        <div class="how-number">1</div>
+                        <i class="fas fa-language"></i>
+                        <h3 data-translate="how_step1_title">Choose Your Language</h3>
+                        <p data-translate="how_step1_desc">Select your preferred language from 10 Indian languages</p>
+                    </div>
+                    <div class="how-card">
+                        <div class="how-number">2</div>
+                        <i class="fas fa-hand-pointer"></i>
+                        <h3 data-translate="how_step2_title">Browse Schemes</h3>
+                        <p data-translate="how_step2_desc">View all available government subsidy schemes</p>
+                    </div>
+                    <div class="how-card">
+                        <div class="how-number">3</div>
+                        <i class="fas fa-headphones"></i>
+                        <h3 data-translate="how_step3_title">Listen to Details</h3>
+                        <p data-translate="how_step3_desc">Click audio button to hear scheme details</p>
+                    </div>
+                    <div class="how-card">
+                        <div class="how-number">4</div>
+                        <i class="fas fa-file-signature"></i>
+                        <h3 data-translate="how_step4_title">Apply Online</h3>
+                        <p data-translate="how_step4_desc">Follow step-by-step instructions to apply</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title" data-translate="contact_title">Contact Us</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3 data-translate="contact_helpline">Helpline</h3>
+                            <p>1800-123-4567 (Toll Free)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3 data-translate="contact_email">Email</h3>
+                            <p>support@agron.gov.in</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3 data-translate="contact_hours">Working Hours</h3>
+                            <p data-translate="contact_hours_time">Mon - Sat: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p data-translate="footer_text">&copy; 2024 AGRON - Agricultural Government Resource Online Network. All Rights Reserved.</p>
+                <div class="footer-links">
+                    <a href="#privacy" data-translate="footer_privacy">Privacy Policy</a>
+                    <a href="#terms" data-translate="footer_terms">Terms & Conditions</a>
+                    <a href="#faq" data-translate="footer_faq">FAQ</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Audio Player (Hidden, for playing scheme audio) -->
+    <div id="audioPlayerContainer" class="audio-player-fixed" style="display: none;">
+        <div class="audio-player-content">
+            <button class="close-audio" onclick="stopAudio()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="audio-info">
+                <i class="fas fa-volume-up audio-icon-pulse"></i>
+                <div>
+                    <h4 id="audioTitle">Playing...</h4>
+                    <p id="audioLanguage">Language: English</p>
+                </div>
+            </div>
+            <div class="audio-controls">
+                <button onclick="pauseAudio()" class="audio-btn">
+                    <i class="fas fa-pause"></i>
+                </button>
+                <button onclick="stopAudio()" class="audio-btn">
+                    <i class="fas fa-stop"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
